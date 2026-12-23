@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -34,9 +35,15 @@ app = FastAPI(
     version="2.0.0",
 )
 
+allowed_origins = list(settings.allowed_origins)
+for _extra in os.getenv("ALLOWED_ORIGINS", "").split(","):
+    _cleaned = _extra.strip().rstrip("/")
+    if _cleaned and _cleaned != "*" and _cleaned not in allowed_origins:
+        allowed_origins.append(_cleaned)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins if settings.cors_origins else ["*"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

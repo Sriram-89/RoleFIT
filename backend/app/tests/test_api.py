@@ -509,5 +509,27 @@ def test_all_10_templates_docx_and_clickable_hyperlinks() -> None:
                 assert url in rels_xml, f"Missing hyperlink target {url} in {tpl}"
 
 
+def test_cors_headers_for_production_and_local_origins() -> None:
+    """Verify exact Access-Control-Allow-Origin is returned for Netlify prod and localhost dev."""
+    for origin in ("https://getrolefit.netlify.app", "http://localhost:5173"):
+        preflight = client.options(
+            "/api/parse-resume",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        assert preflight.status_code == 200
+        assert preflight.headers.get("access-control-allow-origin") == origin
+        assert preflight.headers.get("access-control-allow-credentials") == "true"
+
+        health = client.get("/api/health", headers={"Origin": origin})
+        assert health.status_code == 200
+        assert health.headers.get("access-control-allow-origin") == origin
+        assert health.headers.get("access-control-allow-credentials") == "true"
+
+
+
 
 
