@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.45);
+  }
+}
+
+@layer components {
+  .pill-input {
+    @apply w-full rounded-2xl border border-slate-200 dark:border-gemini-darkBorder bg-white dark:bg-gemini-darkBg px-4 py-2.5 text-sm text-slate-900 dark:text-gemini-darkText placeholder:text-slate-400 dark:placeholder:text-gemini-darkMuted focus:outline-none focus:ring-2 focus:ring-gemini-accent/30 focus:border-gemini-accent transition-all;
+  }
+
+  .pill-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gemini-accent hover:bg-blue-700 text-white font-medium text-sm px-5 py-2.5 shadow-pill transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .pill-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 dark:border-gemini-darkBorder bg-white dark:bg-gemini-darkSurface hover:bg-slate-50 dark:hover:bg-gemini-darkHover text-slate-700 dark:text-gemini-darkText font-medium text-sm px-4 py-2.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .surface-card {
+    @apply rounded-3xl border border-slate-200/80 dark:border-gemini-darkBorder bg-white dark:bg-gemini-darkSurface shadow-soft;
+  }
+}
+
+/* Gemini gradient wordmark helper */
+.gemini-gradient-text {
+  background: linear-gradient(90deg, #1a73e8 0%, #5b6cf9 50%, #9b51e0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gemini-gradient-bg {
+  background: linear-gradient(135deg, #1a73e8 0%, #6366f1 55%, #8b5cf6 100%);
+}
+
+/* A4 Paper Sizing (screen preview) */
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #111827;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Isolated Print Layer — guarantees zero modal blur, clipping, or blank PDF pages */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Completely remove app chrome, sidebar, TopBar, ExportModal backdrop & overlays
+     WITHOUT hiding the candidate <header> inside #print-resume-portal */
+  body > *:not(#root),
+  #root > div:not(#print-resume-portal),
+  [role='dialog'],
+  .export-modal-backdrop,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  #print-resume-portal,
+  #print-resume-portal * {
+    visibility: visible !important;
+  }
+
+  #print-resume-portal {
+    display: block !important;
+    position: static !important;
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 12mm 14mm !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #print-resume-portal .a4-sheet {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    background: #ffffff !important;
+  }
+
+  #print-resume-portal a {
+    text-decoration: underline !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
