@@ -116,7 +116,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 value={resume.title}
                 onChange={(e) => onUpdateResume({ ...resume, title: e.target.value })}
                 className="pill-input"
-                placeholder="e.g. Sriram_Resume_Frontend"
+                placeholder="e.g. FirstName_Resume_Frontend"
               />
             </div>
             <button

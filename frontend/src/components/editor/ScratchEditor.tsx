@@ -241,7 +241,7 @@ export const ScratchEditor: React.FC<ScratchEditorProps> = ({
                                 value={resume.personalInfo.firstName}
                                 onChange={(e) => updatePersonal('firstName', e.target.value)}
                                 className="pill-input"
-                                placeholder="Sriram"
+                                placeholder="First name"
                               />
                             </div>
                             <div>
@@ -252,7 +252,7 @@ export const ScratchEditor: React.FC<ScratchEditorProps> = ({
                                 value={resume.personalInfo.lastName}
                                 onChange={(e) => updatePersonal('lastName', e.target.value)}
                                 className="pill-input"
-                                placeholder="Reddy"
+                                placeholder="Last name"
                               />
                             </div>
                           </div>

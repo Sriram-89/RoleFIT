@@ -29,7 +29,7 @@ export interface UserProfile {
   avatarInitials: string;
   avatarColor: string;
   photoURL?: string;
-  provider: 'mock-google' | 'firebase-google';
+  provider: 'firebase-google' | 'firebase-password';
 }
 
 export interface PersonalInfo {

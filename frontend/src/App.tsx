@@ -17,7 +17,7 @@ import { Toast, type ToastMessage } from './components/common/Toast';
 import { AtsTemplateRenderer } from './components/preview/templates/AtsTemplateRenderer';
 
 export default function App() {
-  const { user, logout } = useAuth();
+  const { user, authReady, logout } = useAuth();
 
   const [activeView, setActiveView] = useState<AppView>('home');
   const [resumes, setResumes] = useState<ResumeData[]>([]);
@@ -124,6 +124,15 @@ export default function App() {
       setEnhancing(false);
     }
   };
+
+  // Wait briefly for Firebase auth state to resolve before showing LoginScreen
+  if (!authReady) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gemini-bg dark:bg-gemini-darkBg text-slate-500 dark:text-gemini-darkMuted text-sm">
+        Loading workspace…
+      </div>
+    );
+  }
 
   // Unauthenticated view (with static pages accessible for AdSense readiness)
   if (!user) {

@@ -229,13 +229,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between gap-2'} px-1 pt-0.5`}>
           <div className="flex items-center gap-2.5 min-w-0">
-            <div
-              className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-semibold shrink-0"
-              style={{ backgroundColor: user.avatarColor }}
-              title={user.email}
-            >
-              {user.avatarInitials}
-            </div>
+            {user.photoURL ? (
+              <img
+                src={user.photoURL}
+                alt={user.name}
+                className="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200 dark:border-gemini-darkBorder"
+                title={user.email}
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <div
+                className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-semibold shrink-0"
+                style={{ backgroundColor: user.avatarColor }}
+                title={user.email}
+              >
+                {user.avatarInitials}
+              </div>
+            )}
             {!isCollapsed && (
               <div className="min-w-0">
                 <p className="text-xs font-medium truncate">{user.name}</p>

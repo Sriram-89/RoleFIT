@@ -1,5 +1,4 @@
 import type { ResumeData } from '../types/resume';
-import { SAMPLE_STUDENT_RESUME } from '../data/roleSkills';
 
 const KEY_PREFIX = 'tailorcv_workspace_v1_';
 
@@ -11,10 +10,8 @@ export function loadUserResumes(uid: string): ResumeData[] {
   try {
     const raw = localStorage.getItem(storageKey(uid));
     if (!raw) {
-      // Seed one clean sample resume on first visit so students immediately see grouping & preview
-      const seeded = [{ ...SAMPLE_STUDENT_RESUME, id: `sample-${uid.slice(0, 6)}` }];
-      localStorage.setItem(storageKey(uid), JSON.stringify(seeded));
-      return seeded;
+      // Every new user starts with a clean, empty workspace (0 saved resumes).
+      return [];
     }
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
